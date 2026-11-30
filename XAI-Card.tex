@@ -1,0 +1,339 @@
+% XAI Reporting Card -- editable LaTeX response template
+% Source: 'The XAI Reporting Card: Consensus questions for justifying, documenting, and reporting the use of explainable AI'
+%
+% HOW TO COMPLETE THIS FILE
+% 1. Edit the metadata macros in the 'PROJECT INFORMATION' section below.
+% 2. For each question, REPLACE \AnswerArea with your own text. You may use paragraphs, lists, and citations in your responses.
+% 3. For non-applicable questions, write 'Not applicable' and briefly explain why.
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{parskip}
+
+% Colors follow the five dimension bands in the source manuscript.
+\definecolor{xaiDimOne}{RGB}{231,239,247}
+\definecolor{xaiDimTwo}{RGB}{232,243,236}
+\definecolor{xaiDimThree}{RGB}{240,235,247}
+\definecolor{xaiDimFour}{RGB}{248,242,230}
+\definecolor{xaiDimFive}{RGB}{248,236,236}
+\definecolor{xaiPlaceholder}{RGB}{108,108,108}
+\definecolor{xaiBlue}{RGB}{28,56,89}
+\colorlet{currentDim}{xaiDimOne}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=xaiBlue,
+  urlcolor=xaiBlue,
+  pdftitle={XAI Reporting Card -- Template},
+  pdfsubject={Editable answers of the XAI Reporting Card}
+}
+
+% ================ PROJECT INFORMATION: EDIT THESE ================
+% arXiv search link for the accompanying paper. Replace with the direct
+% https://arxiv.org/abs/XXXX.XXXXX link once its arXiv ID is available.
+\newcommand{\CardArxivURL}{Kühl et al. (2026). The XAI Reporting Card: Consensus questions for justifying, documenting, and reporting the use of explainable AI. arXiv.}
+
+% ================================================================
+
+% Default placeholder, displayed by the \AnswerArea macro.
+\newcommand{\ResponsePlaceholder}{%
+  {\color{xaiPlaceholder}\itshape
+   [Type your response here. If not applicable, say why.]}%
+}
+
+\newenvironment{XAIItem}[3]{%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=white,
+    colframe=xaiBlue!45,
+    boxrule=0.45pt, arc=1mm,
+    borderline west={3pt}{0pt}{currentDim},
+    left=10pt, right=10pt, top=9pt, bottom=11pt,
+    before skip=8pt, after skip=10pt
+  ]%
+  \textbf{Q#1}\quad\textbf{#2}\par
+  \ifstrempty{#3}{}{\vspace{3pt}{\small\color{xaiPlaceholder}\textbf{Examples / notes:} #3\par}}%
+  \vspace{7pt}\textbf{Response}\par\vspace{3pt}
+  \begingroup\setlength{\parindent}{0pt}
+}{%
+  \par\endgroup
+  \end{tcolorbox}
+}
+
+% Keep a compact minimum-height response space while allowing answers to grow.
+\newcommand{\AnswerArea}{\ResponsePlaceholder\par\vspace{8mm}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small XAI Reporting Card}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setcounter{tocdepth}{1}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries The XAI Reporting Card}\par\vspace{4pt}
+\end{center}
+
+\vspace{7pt}
+\begin{tcolorbox}[colback=xaiDimOne,colframe=xaiBlue!45,arc=1mm,boxrule=0.5pt]
+\begin{tabular}{@{}p{0.31\linewidth}p{0.60\linewidth}@{}}
+\textbf{Project:} & $\_\_\_\_\_\_$ \\
+\end{tabular}
+\end{tcolorbox}
+
+\section*{How to use this card}
+
+The XAI Reporting Card aims to support the documentation, justification, selection, validation, intended use, limitations, and risks of explainable AI (XAI). Replace each \texttt{\textbackslash{}AnswerArea} with a written answer in this \texttt{.tex} file. You may reference your paper, sections therein, or other documentations instead of repeating details. Add a short justification for questions not applicable. For multiple methods or recipient groups, distinguish their responses where relevant. Involve both the XAI initiators and the explanation recipients, and update the card as the system and its application context evolve.
+
+\textbf{Source:} \CardArxivURL. Details: \url{https://github.com/sfeuerriegel/XAI-Card}
+
+
+\colorlet{currentDim}{xaiDimOne}
+\section{Dimension 1: Understanding the need for XAI}
+% ----------------------- Question 1.1 -----------------------
+\begin{XAIItem}{1.1}{Who are the explanation recipients?}{\emph{e.g., end-users affected by decisions, model developers/data scientists, domain experts validating outputs, business managers overseeing deployment}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.2 -----------------------
+\begin{XAIItem}{1.2}{What is the overarching goal of the AI system?}{\emph{e.g., automating decisions, augmenting human judgment, discovering new insights}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.3 -----------------------
+\begin{XAIItem}{1.3}{What are the primary drivers that influence your choice of AI system when selecting among alternatives?}{\emph{e.g., highest predictive performance, adherence to fairness constraints, simplicity of the model structure, regulatory compliance, ease of integration, actionability of outputs, alignment with stakeholder values}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.4 -----------------------
+\begin{XAIItem}{1.4}{What problem does explainability aim to solve?}{\emph{e.g., fulfilling regulatory requirements, enabling critical assessment and improvement of the decision process, justifying system outputs, increasing user trust and adoption, enhancing recipient understanding or learning, enabling (scientific) discovery, identifying potential bias, debugging unexpected model behavior}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.5 -----------------------
+\begin{XAIItem}{1.5}{Are you hoping to understand why the AI system made the decision or took the action that it did, or are you aiming to learn something about how the world works?}{\emph{e.g., which factors actually cause certain outcomes}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.6 -----------------------
+\begin{XAIItem}{1.6}{What specific aspect of the AI system or process requires explanation?}{\emph{e.g., individual predictions for specific users, overall model behavior/logic, the influence of specific features, model performance on certain subgroups, the impact of data preprocessing steps, the reason for a model update/change}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.7 -----------------------
+\begin{XAIItem}{1.7}{What objectives does each explanation recipient seek to achieve with the help of the explanation?}{\emph{e.g., debugging model errors, verifying fairness or compliance, understanding the reasoning behind a specific outcome, building trust in the system}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.8 -----------------------
+\begin{XAIItem}{1.8}{Are there multiple --- potentially conflicting --- objectives arising from a single explanation recipient, or across different recipients with varying expectations, roles, or levels of expertise?}{\emph{e.g., the desire for both simplicity and comprehensiveness}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.9 -----------------------
+\begin{XAIItem}{1.9}{What is the explanation recipients' level of expertise, and how will they potentially interpret the explanations?}{}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.10 -----------------------
+\begin{XAIItem}{1.10}{What are the potential consequences of not providing explanations?}{\emph{e.g., reduced user trust or adoption, difficulty improving the model, non-compliance with regulation, loss of competitive advantage, reputational damage}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.11 -----------------------
+\begin{XAIItem}{1.11}{If any causal claims about the real world are being made, are these based on additional evidence beyond the AI system's outputs, or is the limitation of such claims acknowledged?}{\emph{Note: interpretable models and XAI tools primarily reveal patterns in the data, which are usually correlational; explanations of the system and causal claims about the world serve different purposes and carry different evidentiary requirements}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 1.12 -----------------------
+\begin{XAIItem}{1.12}{What are your assumptions about the mental models of explanation recipients?}{\emph{i.e., their intuitive understanding or assumptions about the domain, the AI system, or the expected role of explanations}}
+  \AnswerArea
+\end{XAIItem}
+
+\clearpage
+\colorlet{currentDim}{xaiDimTwo}
+\section{Dimension 2: Selecting and applying XAI methods}
+% ----------------------- Question 2.1 -----------------------
+\begin{XAIItem}{2.1}{Which XAI methods are you considering?}{\emph{e.g., SHAP, LIME, counterfactuals, intrinsically interpretable models}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 2.2 -----------------------
+\begin{XAIItem}{2.2}{Is the chosen XAI method tailored to the specific problem, or is it a problem-agnostic XAI method?}{}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 2.3 -----------------------
+\begin{XAIItem}{2.3}{How do the XAI methods align with the explanation recipients' objectives discussed in the previous section (cf. \textbf{Q1.7})?}{}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 2.4 -----------------------
+\begin{XAIItem}{2.4}{How do you prioritize and choose between different explanation methods in order to address multiple, potentially conflicting objectives (cf. \textbf{Q1.8})?}{}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 2.5 -----------------------
+\begin{XAIItem}{2.5}{How are different XAI methods and their potential configurations evaluated regarding the complexity of the explanations they produce?}{\emph{e.g., comparing the number of features in local explanations, the depth/breadth of decision trees, the length/complexity of rule lists, qualitative assessment of cognitive load}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 2.6 -----------------------
+\begin{XAIItem}{2.6}{What trade-offs can be identified between the explanation's complexity, its potential actionability for stakeholders, and its faithfulness/fidelity to the underlying model?}{}
+  \AnswerArea
+\end{XAIItem}
+
+\clearpage
+\colorlet{currentDim}{xaiDimThree}
+\section{Dimension 3: Validating the XAI method}
+% ----------------------- Question 3.1 -----------------------
+\begin{XAIItem}{3.1}{What metrics or processes are used to evaluate the explanations' reliability, faithfulness (accuracy in reflecting the model), and usefulness?}{\emph{e.g., stability, robustness, clarity, actionability, human alignment}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.2 -----------------------
+\begin{XAIItem}{3.2}{How will you evaluate the faithfulness (or fidelity) of the explanations, ensuring they accurately reflect the model's reasoning process or behavior for the specific instance, prediction, or pattern being explained?}{\emph{e.g., using perturbation analysis, checking counterfactual validity, measuring fidelity scores}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.3 -----------------------
+\begin{XAIItem}{3.3}{Are the explanations consistent across repeated runs, given the same model and input instance?}{\emph{e.g., LIME producing different feature importances for the same instance on different runs due to sampling variability}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.4 -----------------------
+\begin{XAIItem}{3.4}{Have you considered applying multiple ML models and/or XAI methods to compare perspectives, increase robustness, or support diverse explanation recipients' needs?}{\emph{e.g., use of intrinsically interpretable models as well as post-hoc XAI methods in combination with more complex ML models}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.5 -----------------------
+\begin{XAIItem}{3.5}{Do explanations align with established domain knowledge?}{\emph{e.g., does the XAI method identify known risk factors in a medical diagnosis? Does it contradict established scientific principles?}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.6 -----------------------
+\begin{XAIItem}{3.6}{Have you considered how human biases may affect the interpretation of the explanations?}{\emph{e.g., confirmation bias; illusion of explanatory depth; preference for overly simplistic explanations; framing effects}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.7 -----------------------
+\begin{XAIItem}{3.7}{What data or model limitations might affect the validity of explanations?}{\emph{e.g., explanations based on biased training data; choice of non-representative samples; impact of missing values}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.8 -----------------------
+\begin{XAIItem}{3.8}{Have you investigated whether there are potential proxy variables and other effects that could mislead explanation recipients?}{\emph{e.g., using zip code as a proxy for sensitive attributes like race}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.9 -----------------------
+\begin{XAIItem}{3.9}{If multiple different ML models and/or XAI methods are used, how do explanations from different ML models and/or XAI methods compare, and how do you interpret differences between them?}{\emph{e.g., comparing feature importances of linear regression vs. decision tree; comparing SHAP values to LIME coefficients; checking whether integrated gradients highlight similar input regions as attention maps}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.10 -----------------------
+\begin{XAIItem}{3.10}{Did you describe or consider whether multiple, alternative yet valid explanations exist for the same objective?}{\emph{e.g., by applying different XAI methods or testing various configurations/hyperparameters}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.11 -----------------------
+\begin{XAIItem}{3.11}{Which stakeholder makes the final decision about which explanation(s) to implement when multiple valid alternatives are available?}{\emph{e.g., is the explanation recipient actively involved in this selection process, or deliberately excluded? If excluded, what is the rationale?}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 3.12 -----------------------
+\begin{XAIItem}{3.12}{If multiple valid explanations are possible, how is the selection made regarding which explanations to present, and how do you choose, prioritize, or rank them?}{\emph{e.g., in counterfactual explanations}}
+  \AnswerArea
+\end{XAIItem}
+
+\clearpage
+\colorlet{currentDim}{xaiDimFour}
+\section{Dimension 4: Ensuring actionability}
+% ----------------------- Question 4.1 -----------------------
+\begin{XAIItem}{4.1}{Have you considered or discussed how explanations might be actionable for different explanation recipients, given their specific objectives and contexts?}{}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 4.2 -----------------------
+\begin{XAIItem}{4.2}{Are there success indicators for the chosen XAI methods?}{\emph{e.g., trust-building, improved decisions, new insights}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 4.3 -----------------------
+\begin{XAIItem}{4.3}{What specific outcomes do you expect if the XAI method works perfectly?}{}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 4.4 -----------------------
+\begin{XAIItem}{4.4}{Are the policy decisions informed by XAI ethical, feasible, and effective?}{e.g., checking whether actions taken on the basis of explanations are ethically acceptable, practically feasible, and effective in reaching their goal}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 4.5 -----------------------
+\begin{XAIItem}{4.5}{How are explanations intended to lead to specific actions, decisions, or interventions?}{\emph{e.g., identifying features a user can change to get a different outcome, pinpointing data quality issues for engineers to fix, suggesting specific model parameters to retune, guiding policy changes based on model insights}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 4.6 -----------------------
+\begin{XAIItem}{4.6}{How are explanations presented to promote accessibility and actionability?}{\emph{e.g., visualizations, dashboards, simplified textual explanations, interactive tools, feature importance rankings, counterfactual scenarios, user-specific reports, guided walkthroughs, layered explanations that allow users to drill down into more detail}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 4.7 -----------------------
+\begin{XAIItem}{4.7}{How will explanation recipients be trained to correctly interpret and act on the explanations?}{}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 4.8 -----------------------
+\begin{XAIItem}{4.8}{What processes, if any, are in place to continuously monitor and refine the XAI outputs as the model and its application context evolve?}{}
+  \AnswerArea
+\end{XAIItem}
+
+\clearpage
+\colorlet{currentDim}{xaiDimFive}
+\section{Dimension 5: Addressing limitations and risks}
+% ----------------------- Question 5.1 -----------------------
+\begin{XAIItem}{5.1}{What steps will you take to ensure explanations do not overwhelm or confuse users?}{\emph{e.g., limiting the number of features shown, using clear and consistent visualizations}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 5.2 -----------------------
+\begin{XAIItem}{5.2}{How will you manage the potential trade-offs between the underlying model's predictive performance and the complexity of the explanations required from the explanation method?}{}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 5.3 -----------------------
+\begin{XAIItem}{5.3}{How could the assumptions of the chosen XAI approach limit the explanations' applicability?}{\emph{e.g., LIME's assumption of local linearity, reliance on specific model architectures, methods assuming access to training data or gradients}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 5.4 -----------------------
+\begin{XAIItem}{5.4}{Which normative criteria or standards (e.g., ethical, legal, performance-based) are used to assess the appropriate versus inappropriate use of explanations?}{\emph{e.g., avoiding explanations that obscure biases by emphasizing only acceptable features, meeting data protection regulations by giving actionable reasons and not just listing features, avoiding unnecessary complexity of the ML model and explanation}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 5.5 -----------------------
+\begin{XAIItem}{5.5}{Are there potential feedback effects from making use of explanations that could influence future actions with regard to data collection, system behavior, application focus, or other related aspects?}{\emph{e.g., selection bias from targeting users based on explanations, influencing future training data; accumulation of hidden technical debt from unanticipated shifts in data caused by explanation-driven decisions}}
+  \AnswerArea
+\end{XAIItem}
+
+% ----------------------- Question 5.6 -----------------------
+\begin{XAIItem}{5.6}{Do specific data preparation steps introduce ambiguity or reduce interpretability?}{\emph{e.g., imputation of missing values, aggregation of time series features, dimensionality reduction techniques like PCA, feature encoding choices such as one-hot vs. embeddings, label smoothing, synthetic data generation}}
+  \AnswerArea
+\end{XAIItem}
+
+
+
+\end{document}
